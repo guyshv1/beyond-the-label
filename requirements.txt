@@ -1,0 +1,30 @@
+# Combined environment for the complete Group 31 project.
+# Python 3.11 is recommended. NumPy remains below 2 for the gensim/node2vec ABI.
+
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+pyarrow==25.0.0
+
+# Data collection and IMDb acquisition
+beautifulsoup4>=4.12,<5.0
+curl-cffi>=0.7,<1.0
+kagglehub>=0.3,<1.0
+
+# Latent-genre graph, communities, and embeddings
+networkx==3.4.2
+python-igraph==1.0.0
+node2vec==0.5.0
+gensim==4.4.0
+umap-learn==0.5.12
+
+# Optional robustness and interactive-map scripts
+leidenalg==0.12.0
+plotly==5.24.1
+
+# Recommender web application
+streamlit>=1.40,<2.0
+wordninja==2.0.0
+
