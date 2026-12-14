@@ -1,0 +1,32 @@
+name: Import prepared portfolio
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Expand reviewed project files
+        run: |
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          import zipfile
+          root = Path.cwd().resolve()
+          with zipfile.ZipFile(root / "portfolio-import.zip") as archive:
+              for item in archive.infolist():
+                  destination = (root / item.filename).resolve()
+                  if not destination.is_relative_to(root) or ".git" in destination.relative_to(root).parts:
+                      raise ValueError("Unsafe archive member")
+              archive.extractall(root)
+          (root / "portfolio-import.zip").unlink()
+          (root / ".github/workflows/import-portfolio.yml").unlink()
+          PYCODE
+      - name: Commit organized portfolio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Publish complete project, documentation and artifacts"
+          git push origin HEAD:main
