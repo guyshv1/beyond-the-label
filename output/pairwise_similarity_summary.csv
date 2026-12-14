@@ -1,0 +1,2 @@
+number_of_films,number_of_pairs,mean_similarity,std_similarity,min_similarity,max_similarity,mean_10th_neighbor_similarity,mean_nearest_neighbor_similarity
+22710,257860695,0.13642072946116046,0.08521625222597581,-0.33543136715888977,0.971980094909668,0.54404616355896,0.6474642753601074

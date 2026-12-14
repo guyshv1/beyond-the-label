@@ -1,0 +1,21 @@
+# Reproduces the latent-genre pipeline (Problem 1).
+# Keep SEPARATE from the repo's top-level requirements.txt (that one builds the Streamlit app —
+# do NOT merge these heavy deps into it).
+# Two hard constraints: numpy must stay <2 (gensim's compiled ABI); pyarrow must be >=25 to read
+# the parquet files.
+
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+networkx==3.4.2
+python-igraph==1.0.0
+node2vec==0.5.0
+gensim==4.4.0
+umap-learn==0.5.12
+pyarrow==25.0.0
+
+# extras — not needed for the core vectors/embeddings
+leidenalg==0.12.0   # compare_leiden.py (Louvain-vs-Leiden robustness)
+plotly==5.24.1      # interactive_genre_map.py / interactive_map.py
